@@ -1,0 +1,81 @@
+from re import findall
+from collections import Counter, defaultdict, deque
+from itertools import combinations, pairwise, islice, product
+# from itertools import batched  # 3.12+, breaks on pypy
+from operator import add, itemgetter, sub, mul
+
+directions = (0, 1), (0, -1), (1, 0), (-1, 0)
+
+with open("input") as f:
+    s = f.read()
+
+result = 0
+grid = {}
+data = []
+
+lines = s.splitlines()
+height = len(lines)
+
+for y, line in enumerate(lines):
+    width = len(line)
+    for x, c in enumerate(line):
+        if c != '#':
+            continue
+        grid[x, y] = c
+
+    # left, right = line.split(":")
+    # left, right = line.split("=")
+
+    # words = line.split(" ")
+    # digits = tuple(map(int, findall(r"[+-]?\d+", line)))
+
+    # line.count("?")
+    # product("roygbv", repeat=)
+
+    positions = [[] for _ in range(len(line))]
+    for i, c in enumerate(line):
+        # positions[]
+        for j, p in enumerate(positions, 1):
+            if p is None:
+                continue
+            coord = i % j
+            if len(p) <= coord:
+                p.append(c)
+                continue
+
+            if p[coord] == "?":
+                p[coord] = c
+            elif c == "?":
+                ...
+            elif p[coord] == c:
+                ...
+            else:
+                # PRI
+                positions[j-1] = None
+
+    for i, p in enumerate(positions, 1):
+        if p is not None:
+            result += i
+            break
+    else:
+        raise ValueError
+
+    # print(positions)
+
+            # p[i % j]
+            # p[i]
+
+    # for 
+
+
+
+
+
+
+
+
+
+
+
+
+print(result)
